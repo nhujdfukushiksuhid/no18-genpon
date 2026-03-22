@@ -1,0 +1,22 @@
+# --- Node / React 関連 ---
+node_modules/
+dist/
+.env
+
+# --- Python / FastAPI 関連 ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# --- データベース関連 ---
+*.db
+*.sqlite3
+pgdata/
+
+# --- OSの隠しファイル ---
+.DS_Store
+Thumbs.db

@@ -1,0 +1,329 @@
+/* frontend/src/App.css */
+:root {
+  --bg-color: #FDFDF9; 
+  --card-bg-color: #FFFFFF; 
+  --primary-color: #6FB05C; 
+  --primary-hover: #5A944A; 
+  --accent-color: #F4A261; 
+  --text-color: #3E4A3D; 
+  --sub-text-color: #879285; 
+  --input-border-color: #E2E8E0; 
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Nunito', 'Rounded M+ 1c', 'Hiragino Maru Gothic ProN', 'Quicksand', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* ほんのりドット背景 */
+  background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%236fb05c" fill-opacity="0.03" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="3"/%3E%3Ccircle cx="13" cy="13" r="3"/%3E%3C/g%3E%3C/svg%3E');
+}
+
+#root {
+  width: 100%;
+}
+
+/* 💡 新しいデザイン：最上部のヘッダー画像エリア */
+.container-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.main-header {
+  width: 100%;
+  height: 250px;
+  background-color: var(--primary-color);
+  /* 綺麗なグリーンのグラデーションと波のダミー画像 */
+  background-image: 
+    linear-gradient(rgba(111, 176, 92, 0.8), rgba(253, 253, 249, 1)),
+    url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M10 90 Q 30 70, 50 90 T 90 90 Q 70 110, 50 90 T 10 90 Z" fill="%23FFFFFF" fill-opacity="0.2"/%3E%3C/svg%3E');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: -50px; /* 下の白いカードに少し重ねる */
+}
+
+.header-content {
+  text-align: center;
+  padding-bottom: 40px;
+}
+
+.main-header h1 {
+  color: #FFFFFF;
+  font-size: 2.5em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-bottom: 0;
+}
+
+.main-header .association-name {
+  color: #F0F5ED;
+  margin-bottom: 5px;
+}
+
+/* コンテンツを収めるコンテナ */
+.container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  z-index: 10;
+  padding: 0 20px 40px 20px;
+  box-sizing: border-box;
+}
+
+/* ふんわりしたカードデザイン */
+.card {
+  background-color: var(--card-bg-color);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(111, 176, 92, 0.08);
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+h1, h2, h3 {
+  color: var(--text-color);
+  margin: 0;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.2em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+h3.association-name {
+  color: var(--sub-text-color);
+  font-weight: 600;
+  font-size: 0.9em;
+  letter-spacing: 0.1em;
+}
+
+.user-status {
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--sub-text-color);
+  background-color: #F0F5ED;
+  padding: 10px 20px;
+  border-radius: 50px;
+}
+
+/* フォーム要素 */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+input, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 20px;
+  border-radius: 50px;
+  border: 2px solid var(--input-border-color);
+  font-size: 1em;
+  background-color: #FAFCFA;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+textarea {
+  border-radius: 24px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(111, 176, 92, 0.15);
+}
+
+/* ボタン */
+button {
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: none;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+button.primary {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+}
+
+button.primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 15px rgba(111, 176, 92, 0.3);
+}
+
+button.secondary {
+  background-color: #FFFFFF;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+}
+
+button.secondary:hover {
+  background-color: #F0F5ED;
+}
+
+button.danger {
+  background-color: var(--accent-color);
+  color: #FFFFFF;
+}
+
+button.danger:hover {
+  background-color: #E08945;
+}
+
+/* タブコンテナ */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab-button {
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1em;
+  border: 2px solid var(--primary-color);
+  background-color: #FFFFFF;
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-button.active {
+  background-color: var(--primary-color);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(111, 176, 92, 0.2);
+}
+
+/* 掲示板レイアウト（崩れ修正済み！） */
+.post-form-card {
+  padding: 25px;
+  background-color: #F5F9F3;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  border: 1px dashed #CDE0C6;
+  box-sizing: border-box;
+}
+
+.post-form {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+}
+
+.post-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-form button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.posts-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.post-item {
+  padding: 20px 25px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid var(--input-border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.post-meta {
+  font-size: 0.85em;
+  color: var(--sub-text-color);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-content {
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+/* 名簿カードのグリッド */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.member-card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid var(--input-border-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  transition: transform 0.3s;
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(111, 176, 92, 0.15);
+}
+
+.admin-badge {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 0.8em;
+  font-weight: bold;
+}
+
+/* 💡 新しいデザイン：中間バナー画像エリア（名簿タブ用） */
+.middle-banner {
+  width: 100%;
+  height: 250px;
+  background-color: #DDE8D2;
+  background-image: 
+    url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M20 20 H80 V80 H20 Z" fill="none" stroke="%23FFFFFF" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="5 5"/%3E%3Ccircle cx="50" cy="50" r="10" fill="%236fb05c" fill-opacity="0.1"/%3E%3C/svg%3E');
+  background-size: cover;
+  background-position: center;
+  border-radius: 30px;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
